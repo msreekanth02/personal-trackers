@@ -1,0 +1,13 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: personal-trackers-app-pdb
+  namespace: personal-trackers
+  labels:
+    app.kubernetes.io/name: personal-trackers-app
+    app.kubernetes.io/component: availability
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: personal-trackers-app

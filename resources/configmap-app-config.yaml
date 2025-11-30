@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: personal-trackers
+  labels:
+    app.kubernetes.io/component: config
+data:
+  # Database configuration
+  MYSQL_HOST: "mysql-service"
+  MYSQL_PORT: "3306"
+  MYSQL_USER: "tracker_user"
+  TASK_DB_NAME: "task_manager_db"
+  FINANCIAL_DB_NAME: "financial_tracker_db"
+  
+  # Application configuration
+  NODE_ENV: "production"
+  APP_VERSION: "3.0.0"
+  LOG_LEVEL: "info"

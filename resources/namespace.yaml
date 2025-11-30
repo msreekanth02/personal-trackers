@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: personal-trackers
+  labels:
+    app.kubernetes.io/name: personal-trackers
+    app.kubernetes.io/version: "3.0.0"

@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-service
+  namespace: personal-trackers
+  labels:
+    app.kubernetes.io/name: mysql
+    app.kubernetes.io/component: database
+spec:
+  selector:
+    app: mysql-database
+  ports:
+  - port: 3306
+    targetPort: 3306
+    name: mysql
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: personal-trackers-app-service
+  namespace: personal-trackers
+  labels:
+    app.kubernetes.io/name: personal-trackers-app
+    app.kubernetes.io/component: application
+spec:
+  selector:
+    app: personal-trackers-app
+  ports:
+  - port: 80
+    targetPort: 80
+    name: http
+    protocol: TCP
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: personal-trackers-nodeport
+  namespace: personal-trackers
+  labels:
+    app.kubernetes.io/name: personal-trackers-app
+    app.kubernetes.io/component: nodeport
+spec:
+  selector:
+    app: personal-trackers-app
+  ports:
+  - port: 80
+    targetPort: 80
+    nodePort: 30080
+    name: http
+    protocol: TCP
+  type: NodePort
