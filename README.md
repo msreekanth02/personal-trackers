@@ -1,4 +1,4 @@
-# Personal Trackers v3.0.0 🚀
+# Personal Trackers v3.0.0
 
 > **Production-Ready Kubernetes Application** - Personal task management and financial tracking with subdomain routing
 
@@ -7,30 +7,30 @@
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-1.25+-blue)](https://kubernetes.io)
 [![Docker](https://img.shields.io/badge/Docker-Multi--arch-blue)](https://docker.com)
 
-## 📋 Overview
+## Overview
 
 A fully containerized personal tracking system with **task management** and **financial tracking** capabilities. Features intelligent subdomain-based routing, enterprise-grade Kubernetes deployment, and a streamlined 2-container architecture.
 
-### ✨ Key Features
+### Key Features
 
-- 🗓️ **Tasks Manager**: Complete task management with priorities, categories, and status tracking
-- 💰 **Financial Tracker**: Personal finance management with accounts, transactions, and budgets
-- 🌐 **Intelligent Routing**: Automatic subdomain-based application routing (`tasks.*`, `finance.*`)
-- ☸️ **Kubernetes Native**: Production-ready with auto-scaling, health checks, and high availability
-- 🐳 **Optimized Images**: Pre-built multi-architecture Docker images on Docker Hub
-- 🔧 **Easy Deployment**: One-command setup with comprehensive automation
+- **Tasks Manager**: Complete task management with priorities, categories, and status tracking
+- **Financial Tracker**: Personal finance management with accounts, transactions, and budgets
+- **Intelligent Routing**: Automatic subdomain-based application routing (`tasks.*`, `finance.*`)
+- **Kubernetes Native**: Production-ready with auto-scaling, health checks, and high availability
+- **Optimized Images**: Pre-built multi-architecture Docker images on Docker Hub
+- **Easy Deployment**: One-command setup with comprehensive automation
 
-## 🏗️ Architecture
+## Architecture
 
 ### Consolidated Multi-Service Design
 ```
 ┌─────────────────────────────────────────┐
 │ Nginx Reverse Proxy (Port 80)          │ ← Entry Point
 ├─────────────────────────────────────────┤
-│ 📱 Task Manager      │ 💰 Finance App   │ ← Frontend Apps
+│ Task Manager         │ Finance App      │ ← Frontend Apps
 │ /                    │ /finance         │
 ├─────────────────────────────────────────┤
-│ 🔌 Task API (5000)   │ 🔌 Finance API   │ ← Backend APIs  
+│ Task API (5000)      │ Finance API      │ ← Backend APIs  
 │                      │ (5001)           │
 └─────────────────────────────────────────┘
                     ⬇️
@@ -45,7 +45,17 @@ A fully containerized personal tracking system with **task management** and **fi
 - **Application**: `msreekanth02/personal-trackers-app:3.0.0` (~350MB)
 - **Database**: `msreekanth02/personal-trackers-database:3.0.0` (~420MB)
 
-## 🚀 Quick Start
+## Screenshots
+
+### Task Manager Application
+![Task Manager Frontend](screenshots/Task-Manager-app-frontend.png)
+*Complete task management interface with priority levels, categories, and status tracking*
+
+### Financial Tracker Application  
+![Finance Tracker Frontend](screenshots/Finance-Tracker-app-frontend.png)
+*Personal finance management with accounts, transactions, and budget overview*
+
+## Quick Start
 
 ### Prerequisites
 - [Docker](https://docker.com) 20.10+
@@ -60,10 +70,10 @@ A fully containerized personal tracking system with **task management** and **fi
 git clone <repository-url>
 cd personal-trackers
 
-# 🎯 Complete setup (creates cluster + deploys apps)
+# Complete setup (creates cluster + deploys apps)
 ./setup-kind-cluster.sh && ./deploy-to-k8s.sh && ./access-apps.sh
 
-# 🔍 Validate deployment
+# Validate deployment
 ./validate-deployment.sh
 ```
 
@@ -80,9 +90,9 @@ cd personal-trackers
 ./access-apps.sh
 ```
 
-## 🌐 Application Access
+## Application Access
 
-### ✅ Working Access Methods
+### Working Access Methods
 
 #### **NodePort (Recommended for Local)**
 - **Main Application**: http://localhost:30080
@@ -103,25 +113,25 @@ kubectl port-forward -n personal-trackers service/personal-trackers-app-service 
 # Access at: http://localhost:8080
 ```
 
-### 🎯 Subdomain Routing Logic
+### Subdomain Routing Logic
 The nginx reverse proxy automatically routes requests:
 - `tasks.*` or `app.*` → **Tasks Manager** 
 - `finance.*` → **Financial Tracker**
 - Default (localhost, IP) → **Tasks Manager**
 
-## 📦 Project Structure
+## Project Structure
 
 ```
 personal-trackers/
-├── 📄 README.md                           # This documentation
-├── 📄 LICENSE                             # MIT License
-├── 🔧 build-consolidated-images-fixed.sh  # Build & push Docker images
-├── 🚀 deploy-to-k8s.sh                   # Main deployment script
-├── 🌐 access-apps.sh                     # Access helper script  
-├── 🔍 validate-deployment.sh             # Deployment validation
-├── ⚙️ setup-kind-cluster.sh              # Cluster creation
-├── 📝 nginx.conf                         # Reference nginx config
-└── 📁 resources/                         # Kubernetes manifests
+├── README.md                           # This documentation
+├── LICENSE                             # MIT License
+├── build-consolidated-images-fixed.sh  # Build & push Docker images
+├── deploy-to-k8s.sh                   # Main deployment script
+├── access-apps.sh                     # Access helper script  
+├── validate-deployment.sh             # Deployment validation
+├── setup-kind-cluster.sh              # Cluster creation
+├── nginx.conf                         # Reference nginx config
+└── resources/                         # Kubernetes manifests
     ├── namespace.yaml                    # Kubernetes namespace
     ├── secret.yaml                       # MySQL credentials
     ├── configmap-app-config.yaml         # Application config
@@ -136,7 +146,7 @@ personal-trackers/
     └── poddisruptionbudget.yaml          # High availability
 ```
 
-## ☸️ Kubernetes Configuration
+## Kubernetes Configuration
 
 ### Core Resources Deployed
 
@@ -154,24 +164,24 @@ personal-trackers/
 
 ### Production Features
 
-✅ **High Availability**
+**High Availability**
 - 3+ application replicas with anti-affinity
 - Pod Disruption Budget (minimum 2 available)
 - Rolling updates with zero downtime
 - Persistent storage for database
 
-✅ **Auto-Scaling** 
+**Auto-Scaling** 
 - Horizontal Pod Autoscaler (3-10 replicas)
 - CPU-based scaling (70% threshold)
 - Memory-based scaling (80% threshold)
 
-✅ **Security & Monitoring**
+**Security & Monitoring**
 - Kubernetes Secrets for credentials
 - Health checks and readiness probes  
 - Resource limits and requests
 - Security contexts and RBAC ready
 
-## 🛠️ Development & Operations
+## Development & Operations
 
 ### Building Images
 ```bash
@@ -214,23 +224,23 @@ kubectl exec -it deployment/mysql-database -n personal-trackers -- mysql -u trac
 kubectl logs deployment/mysql-database -n personal-trackers
 ```
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
 ### Common Issues & Solutions
 
-**🔍 Pods not starting**
+**Pods not starting**
 ```bash
 kubectl describe pods -n personal-trackers
 kubectl logs -f deployment/personal-trackers-app -n personal-trackers
 ```
 
-**🔍 Database connection issues**
+**Database connection issues**
 ```bash
 kubectl logs deployment/mysql-database -n personal-trackers
 kubectl exec -it deployment/mysql-database -n personal-trackers -- mysql -u root -p
 ```
 
-**🔍 Application not accessible**
+**Application not accessible**
 ```bash
 # Check services
 kubectl get svc -n personal-trackers
@@ -242,36 +252,36 @@ curl http://localhost:30080/health
 kubectl get svc personal-trackers-nodeport -n personal-trackers
 ```
 
-**🔍 Clean restart**
+**Clean restart**
 ```bash
 # Delete and redeploy
 kubectl delete namespace personal-trackers
 ./deploy-to-k8s.sh
 ```
 
-## 📊 Version History
+## Version History
 
-### v3.0.0 (Current) - Production Ready ✅
-- ✅ **Fixed heading**: "Daily Todo App" → "Tasks Manager" 
-- ✅ **Corrected subdomain routing**: Fixed nginx regex patterns
-- ✅ **Database configuration**: PostgreSQL → MySQL with proper health probes
-- ✅ **Container startup**: Fixed shell compatibility and entrypoint issues
-- ✅ **Manifest organization**: Split monolithic YAML into 12 individual files
-- ✅ **Enhanced reliability**: ConfigMap overrides, proper error handling
-- ✅ **Complete documentation**: Comprehensive setup and troubleshooting guides
+### v3.0.0 (Current) - Production Ready
+- **Fixed heading**: "Daily Todo App" → "Tasks Manager" 
+- **Corrected subdomain routing**: Fixed nginx regex patterns
+- **Database configuration**: PostgreSQL → MySQL with proper health probes
+- **Container startup**: Fixed shell compatibility and entrypoint issues
+- **Manifest organization**: Split monolithic YAML into 12 individual files
+- **Enhanced reliability**: ConfigMap overrides, proper error handling
+- **Complete documentation**: Comprehensive setup and troubleshooting guides
 
 ### v2.0.0 - Consolidated Architecture
-- ✅ Consolidated from 6 images to 2 images (60% reduction)
-- ✅ Added subdomain-based routing capabilities
-- ✅ Implemented Kubernetes production features
-- ✅ Pre-built images on Docker Hub
+- Consolidated from 6 images to 2 images (60% reduction)
+- Added subdomain-based routing capabilities
+- Implemented Kubernetes production features
+- Pre-built images on Docker Hub
 
 ### v1.0.0 - Initial Release  
-- ✅ Basic microservices architecture
-- ✅ Individual container images
-- ✅ Core task and financial management
+- Basic microservices architecture
+- Individual container images
+- Core task and financial management
 
-## 🧪 API Testing
+## API Testing
 
 ### Task Manager API
 ```bash
@@ -295,7 +305,7 @@ curl -X POST http://localhost:30080/api/accounts \
   -d '{"name":"Test Account","type":"checking","balance":1000}'
 ```
 
-## 🧹 Cleanup
+## Cleanup
 
 ### Remove Application
 ```bash
@@ -313,11 +323,11 @@ docker rmi msreekanth02/personal-trackers-app:3.0.0
 docker rmi msreekanth02/personal-trackers-database:3.0.0
 ```
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
@@ -325,19 +335,19 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📞 Support
+## Support
 
-**🔗 Quick Commands**
+**Quick Commands**
 - **Deploy**: `./deploy-to-k8s.sh`
 - **Access**: `./access-apps.sh` 
 - **Logs**: `kubectl logs -f deployment/personal-trackers-app -n personal-trackers`
 - **Status**: `kubectl get all -n personal-trackers`
 - **Health**: `curl http://localhost:30080/health`
 
-**📊 Current Status**: ✅ **PRODUCTION READY**  
-**🏷️ Version**: **3.0.0**  
-**📅 Last Updated**: **November 30, 2025**
+**Current Status**: **PRODUCTION READY**  
+**Version**: **3.0.0**  
+**Last Updated**: **November 30, 2025**
 
 ---
 
-**🚀 Ready to deploy?** Run: `./setup-kind-cluster.sh && ./deploy-to-k8s.sh`
+**Ready to deploy?** Run: `./setup-kind-cluster.sh && ./deploy-to-k8s.sh`
